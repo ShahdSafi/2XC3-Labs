@@ -1,0 +1,39 @@
+        -:    0:Source:digits.c
+        -:    0:Graph:testdigits-digits.gcno
+        -:    0:Data:testdigits-digits.gcda
+        -:    0:Runs:1
+        -:    1:
+        4:    2:int digits(long n, int *max, int *min) {
+        -:    3:    int digit;
+        4:    4:    int sum = 0;
+        4:    5:    int first = 1;
+        -:    6:
+        -:    7:    do {
+       12:    8:        digit = n % 10;
+        -:    9:
+       12:   10:        if (digit < 0) {
+        3:   11:            digit = -digit;
+        -:   12:        }
+        -:   13:
+       12:   14:        sum += digit;
+        -:   15:
+       12:   16:        if (first) {
+        4:   17:            *max = digit;
+        4:   18:            *min = digit;
+        4:   19:            first = 0;
+        -:   20:        } else {
+        8:   21:            if (digit > *max) {
+        2:   22:                *max = digit;
+        -:   23:            }
+        -:   24:
+        8:   25:            if (digit < *min) {
+        5:   26:                *min = digit;
+        -:   27:            }
+        -:   28:        }
+        -:   29:
+       12:   30:        n /= 10;
+       12:   31:    } while (n != 0);
+        -:   32:
+        4:   33:    return sum;
+        -:   34:}
+        -:   35:

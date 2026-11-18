@@ -1,0 +1,6 @@
+The & operator is useful because it allows a function to change variables that belong to another function. This is helpful when a function needs to return more than one result, like the digits function that returns the sum while also updating the maximum and minimum digits.
+
+One advantage is that it allows information to be shared without needing to return everything through one value. One disadvantage is that it can make programs harder to understand because a function can change variables outside of itself.
+
+I think pointers are useful, but they need to be used carefully because it can be difficult to track where a value is being changed.
+
