@@ -1,0 +1,6 @@
+One advantage of using pointers instead of array indexes is that pointers allow us to move directly through memory and can make some operations more flexible.
+
+One disadvantage is that pointer arithmetic can be harder to understand and mistakes can cause a program to access the wrong memory location.
+
+I prefer using array indexes because they are easier to read and understand. However, pointers are useful to learn because they give programmers more control over how arrays are accessed.
+
