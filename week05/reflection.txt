@@ -1,0 +1,7 @@
+
+So far, I find C more difficult to use than Python. One advantage of C is that it gives the programmer more control over memory and how the program works. This can make programs more efficient.
+
+One disadvantage of C is that it is easier to make mistakes, such as using the wrong variable type or accidentally changing a value with an assignment operator instead of comparing it. Python handles many of these things automatically, which makes it easier to use.
+
+I prefer Python because its syntax is simpler and it is easier to understand and write. However, learning C helps me understand how programming works at a lower level.
+
