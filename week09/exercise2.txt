@@ -1,0 +1,60 @@
+Exercise 2: Shopping List Merge
+
+Step 1:
+After cloning the repository, only main was checked out locally. The other branches existed as remote-tracking branches because Git clone checks out the default branch, not every remote branch as a local branch.
+
+Step 2:
+Created local tracking branches:
+git checkout -b max_request origin/max_request
+git checkout -b weekend origin/weekend
+
+Step 3:
+Inspected the branches and commit graph using:
+git branch -avv
+git log --all --graph --oneline
+
+Step 4:
+I inspected list.txt and the changes on both feature branches. I chose to merge max_request first and weekend second. The branches add separate files, so I expected the merges to happen automatically without conflicts.
+
+Step 5:
+Both merges completed without conflicts. The final graph was inspected using git log --all --graph --oneline.
+
+Step 6:
+My prediction was correct. Git merged the branches automatically because their changes were in separate files.
+
+Step 7:
+I combined the contents of weekend_list.txt and max_weekend_list.txt into list.txt. I included the chips, beer, pretzels, water, and white wine. I then deleted the two extra files and committed the changes.
+
+Final list:
+- Bread
+- Milk
+- Eggs (2 cartons)
+- Soya Sauce
+- Chips
+- Beer
+- Pretzels
+- Water
+- White Wine
+
+Step 8: Final branch and commit graph
+* main                       38c2aa2 [origin/main: ahead 6] Combine all shopping lists
+  max_request                88ae7f0 [origin/max_request] max reminders
+  weekend                    04f91f0 [origin/weekend] forgot the water
+  remotes/origin/HEAD        -> origin/main
+  remotes/origin/main        62d5e4e more eggs
+  remotes/origin/max_request 88ae7f0 max reminders
+  remotes/origin/weekend     04f91f0 forgot the water
+* 38c2aa2 Combine all shopping lists
+*   f0cbc8f Merge branch 'weekend'
+|\  
+| * 04f91f0 forgot the water
+* |   527a6ab Merge branch 'max_request'
+|\ \  
+| * | 88ae7f0 max reminders
+| |/  
+| * 4dacdec weekend stuff
+* | 62d5e4e more eggs
+|/  
+* ec47398 Initial List
+* 21c0907 Update README.md
+* ad4f408 Initial commit

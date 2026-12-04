@@ -1,0 +1,71 @@
+Step 1: 
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git log --oneline
+5d36d40 (HEAD -> main, origin/main) Add file 2
+8eebc87 Add file 1
+
+Step 2:
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git log --graph --all --oneline
+* 5d36d40 (HEAD -> leading_edge, origin/main, main) Add file 2
+* 8eebc87 Add file 1
+
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git branch -vv
+* leading_edge 5d36d40 Add file 2
+  main         5d36d40 [origin/main] Add file 2
+
+Step 3:
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git branch -vv
+* leading_edge 0ca0eff [origin/leading_edge] Add file 3
+  main         5d36d40 [origin/main] Add file 2
+
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git log --all --graph --oneline
+* 0ca0eff (HEAD -> leading_edge, origin/leading_edge) Add file 3
+* 9cb7dc0 Add line to file 2
+* 5d36d40 (origin/main, main) Add file 2
+* 8eebc87 Add file 1
+
+Step 4:
+Yes, It would be possible because there is not merge conflict
+
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git log --all --graph --oneline
+* 0ca0eff (origin/leading_edge, leading_edge) Add file 3
+* 9cb7dc0 Add line to file 2
+* 5d36d40 (HEAD -> main, origin/main) Add file 2
+* 8eebc87 Add file 1
+
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git branch -vv
+  leading_edge 0ca0eff [origin/leading_edge] Add file 3
+* main         5d36d40 [origin/main] Add file 2
+
+shahdsafi@Surface:~/lab9/Lab-9.1-Exercise-1$ git merge leading_edge
+Updating 5d36d40..0ca0eff
+Fast-forward
+ file2.txt | 1 +
+ file3.txt | 0
+ 2 files changed, 1 insertion(+)
+ create mode 100644 file3.txt
+
+The merge was a fast-forward because main had no new commits since leading_edge branched from it.
+
+Before merging:
+* 0ca0eff (origin/leading_edge, leading_edge) Add file 3
+* 9cb7dc0 Add line to file 2
+* 5d36d40 (HEAD -> main, origin/main) Add file 2
+* 8eebc87 Add file 1
+
+Merge output:
+Updating 5d36d40..0ca0eff
+Fast-forward
+ file2.txt | 1 +
+ file3.txt | 0
+ 2 files changed, 1 insertion(+)
+ create mode 100644 file3.txt
+Step 5:
+Final git log:
+* 0ca0eff Add file 3
+* 9cb7dc0 Add line to file 2
+* 5d36d40 Add file 2
+* 8eebc87 Add file 1
+Final git branches:
+* main                0ca0eff [origin/main] Add file 3
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main 0ca0eff Add file 3

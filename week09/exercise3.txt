@@ -1,0 +1,58 @@
+Exercise 3: Shopping List Merge 2
+
+Step 2:
+Created local tracking branches:
+git checkout -b max_request origin/max_request
+git checkout -b weekend origin/weekend
+
+Step 3:
+Inspected the branches and commit graph using:
+git branch -avv
+git log --all --graph --oneline
+
+Step 4:
+I inspected the changes on main, max_request, and weekend. I expected merge conflicts because all three branches modified list.txt. I chose to merge max_request first, resolve the conflict, then merge weekend and resolve the second conflict.
+
+Step 5:
+Both feature branches were merged into main. The conflicts were resolved manually by keeping the original household items and adding the party items.
+
+Step 6:
+My prediction was correct. The branches changed the same file, so Git could not automatically combine all the changes. I resolved the conflicts and committed the results.
+
+Step 7: Final shopping list
+Similar items were consolidated, the spelling of ground beef was corrected, and the list was formatted consistently.
+
+- Eggs
+- Bread
+- Ground Beef (3 pounds)
+- Milk (1%)
+- Kleenex
+- Dog Waste Bags
+- Chips
+- Beer
+- Deck Chairs
+- 7 Up
+- Burger Buns
+
+Step 8: Final branch and commit graph
+* main                       1dcadc5 [origin/main: ahead 5] Merge weekend shopping list
+  max_request                4ca7ada [origin/max_request] max additions
+  weekend                    46e3b55 [origin/weekend] burger stuff
+  remotes/origin/HEAD        -> origin/main
+  remotes/origin/main        52e6a68 fixed milk
+  remotes/origin/max_request 4ca7ada max additions
+  remotes/origin/weekend     46e3b55 burger stuff
+*   1dcadc5 Merge weekend shopping list
+|\  
+| * 46e3b55 burger stuff
+* |   efbab46 Merge max_request shopping list
+|\ \  
+| * | 4ca7ada max additions
+| |/  
+| * 4849197 Extra stuff for weekend
+* | 52e6a68 fixed milk
+* | afaff94 A few more things
+|/  
+* b35d65a first items
+* d97b154 Update README.md
+* 024be46 Initial commit
