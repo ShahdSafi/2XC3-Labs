@@ -1,0 +1,15 @@
+a. Did we really need to use a parameterized macro to remove this function call, or was it better just to replace the function with a Boolean expression? Justify your answer.
+
+We did not really need to use a parameterized macro because replacing the function call with a Boolean expression gave almost the same performance. The macro version took 6.33 seconds, while the Boolean expression version took 6.34 seconds. The difference is very small, so the macro did not provide a noticeable improvement. In this case, using the Boolean expression was better because it was simpler and avoided the need for an extra macro.
+
+b. In general, when we're looking for performance enhancements, when could it be a good idea to use a parameterized macro to replace a function call, and when is it better to just replace the function call with the equivalent code?
+
+A parameterized macro can be useful when a small function is called many times, especially inside loops, and the function-call overhead affects performance. It can also be useful when the same expression needs to be reused in different places. However, if the function is only used once or the code is simple, replacing the call with the equivalent expression is usually easier to understand. It is also important to remember that macros can make code harder to debug and can cause problems if their parameters are evaluated more than once. It is better to choose the option that improves performance without making the code unnecessarily complicated.
+
+c. Did you get a better performance improvement by removing function calls or by improving the algorithm? Explain, based on the gprof reports, why it was that one was better than the other.
+
+I got a much bigger performance improvement by improving the algorithm instead of just removing function calls. The original program took 9.19 seconds to run. After removing the function calls in the macro and Boolean versions, the time went down to about 6.33 seconds. This helped because the original program called checkfactor over 1.7 billion times, which took up a lot of the running time. However, the biggest improvement came from changing the algorithm to only check factors up to the square root of the number. This reduced the number of checks a lot and brought the running time down to just 0.03 seconds. This shows that changing how much work the program does can make a much bigger difference than only removing function calls.
+
+d. Under what circumstances might it still be a good idea to try to remove function calls from your code?
+
+It might still be a good idea to remove function calls when a function is being called a huge number of times, especially inside loops, and does not do much work. In that case, the time spent calling the function over and over can add up. It is also worth doing if the gprof report shows that function calls are taking up a noticeable amount of the running time. However, it is important to keep the code readable and not make it more complicated just to save a small amount of time.
